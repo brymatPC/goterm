@@ -153,7 +153,7 @@ func main() {
 	var profileFlag, phi bool
 	var configFile, priorityStr string
 
-	versionString = "Version 5.0"
+	versionString = "Version 6.0.0"
 
 	defaultBaud := int(115200)
 	runtime.GOMAXPROCS(runtime.NumCPU())

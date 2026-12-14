@@ -140,19 +140,6 @@ func (s *SerialPort) doReceive() {
 		n = 0
 		cn, err = s.port.Read(buf[n:])
 		n += cn
-		for i := 0; f && i < 16 && cn < 8 && err == nil; {
-			cn, err = s.port.Read(buf[n:])
-			n += cn
-			if cn <= 1 && err == nil {
-				time.Sleep(100 * time.Microsecond)
-			}
-			if n > 0 {
-				i++
-			}
-		}
-		// if s.log != nil && (n > 0 || err != nil) {
-		// 	s.log <- fmt.Sprintf("doReceive: %d [%v]", n, err)
-		// }
 
 		select {
 		case <-s.txExit:
@@ -179,19 +166,7 @@ func (s *SerialPort) doReceive() {
 				}
 				f = false
 			}
-			//if err == io.EOF {
-			//	if s.log != nil {
-			//		s.log <- fmt.Sprintf("doReceive: SERIAL EOF\n")
-			//	}
-			//	f = false
-			//} else if err != nil {
-			//	if s.log != nil {
-			//		s.log <- fmt.Sprintf("\r\ndoReceive: SERIAL RECEIVE ERROR [%v], exiting\r\n", err)
-			//	}
-			//	f = false
-			//}
 		}
-		// time.Sleep(time.Millisecond)
 	}
 	if s.log != nil {
 		s.log <- "doReceive: SERIAL exiting"
